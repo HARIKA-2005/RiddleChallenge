@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Riddle Challenge</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #222;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            margin-top: 60px;
+            font-size: 3em;
+        }
+
+        .score {
+            font-size: 2em;
+            color: #222;
+            background: rgba(255, 255, 255, 0.7);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .riddle {
+            font-size: 1.5em;
+            margin: 20px auto;
+            width: 60%;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .result {
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-weight: bold;
+            background: rgba(255,255,255,0.8);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 250px;
+            text-align: center;
+            border-radius: 8px;
+            border: 2px solid #444;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #388E3C;
+            transform: scale(1.05);
+        }
+
+        .reset {
+            background: #ff5252;
+        }
+        .reset:hover {
+            background: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧩 Riddle Challenge 🧩</h1>
+    <p class="score">Your Score: {{ score }}</p>
+
+    <p class="riddle">{{ riddle }}</p>
+
+    <form method="POST" action="{{ url_for('play') }}">
+        <input type="text" name="answer" placeholder="Your Answer" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if result %}
+        <p class="result">{{ result }}</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('reset') }}"><button class="reset">Reset Score</button></a>
+</body>
+</html>
